@@ -1,0 +1,6 @@
+-r requirements.txt
+pytest>=8.4,<10
+pytest-cov>=6,<8
+playwright>=1.50,<2
+pypdf>=6,<7
+ruff>=0.14,<1
