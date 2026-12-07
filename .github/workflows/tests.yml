@@ -1,0 +1,36 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt -c requirements-lock.txt
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Lint
+        run: ruff check .
+      - name: Unit, integration and browser tests
+        run: |
+          mkdir -p artifacts
+          python -m pytest --junitxml=artifacts/tests.xml --cov=judge_helper --cov-branch --cov-report=term-missing --cov-report=xml:artifacts/coverage.xml --cov-fail-under=85
+      - name: Mutation checks
+        run: python scripts/mutation_check.py
+      - name: Performance check
+        run: python scripts/benchmark.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-reports
+          path: artifacts/
