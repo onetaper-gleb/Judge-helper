@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#163e32">
+  <meta name="theme-color" content="#ffffff">
   <title>Помощник судьи — результаты соревнований</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
@@ -12,22 +12,19 @@
 <body>
   <a class="skip-link" href="#main">К содержимому</a>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Помощник судьи, главная"><span class="brand-mark" aria-hidden="true">J</span><span>Помощник судьи<small>Соревнования под контролем</small></span></a>
+    <a class="brand" href="/" aria-label="Помощник судьи, главная">Помощник судьи</a>
     <div id="account" hidden><span id="account-email"></span><button id="logout" class="button ghost" type="button">Выйти</button></div>
-    <span id="header-note" class="header-note">Точность в каждой оценке</span>
+    <span id="header-note" class="header-note">Оценки и результаты соревнований</span>
   </header>
   <main id="main">
     <div id="message" class="message" role="alert" hidden></div>
     <section id="auth-view" class="auth-layout">
       <div class="intro">
-        <span class="eyebrow">Рабочее место судьи</span>
-        <h1>От первого балла<br>до итогового<br><em>протокола.</em></h1>
-        <p>Участники, оценки и результаты соревнований — в одном месте. Сосредоточьтесь на выступлении, расчёты мы возьмём на себя.</p>
-        <div class="intro-facts"><span><b>01</b>Добавьте участников</span><span><b>02</b>Оцените выступления</span><span><b>03</b>Сохраните протокол</span></div>
-        <div class="score-preview" aria-hidden="true"><span>Техника <b>9.20</b></span><span>Артистизм <b>9.60</b></span><strong>9.40<small>Итоговый балл</small></strong></div>
+        <h1>Помощник судьи</h1>
+        <p>Добавление участников, выставление оценок и формирование протокола соревнований.</p>
       </div>
       <div class="auth-card">
-        <span class="eyebrow">Начнём работу</span><h2 id="auth-title">Вход для судьи</h2><p id="auth-description">Войдите, чтобы открыть ваши соревнования.</p>
+        <h2 id="auth-title">Вход для судьи</h2><p id="auth-description">Введите email и пароль.</p>
         <form id="auth-form">
           <label for="email">Email</label><input id="email" name="email" type="email" autocomplete="username" placeholder="judge@example.org" maxlength="254" required>
           <label for="password">Пароль</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required aria-describedby="password-hint">
@@ -39,16 +36,16 @@
       </div>
     </section>
     <section id="workspace" hidden>
-      <div class="page-heading"><div><span class="eyebrow">Судейская панель</span><h1>Ход соревнований</h1><p>Каждое выступление. Каждая оценка. Общий результат.</p></div><button id="add-participant" class="button primary" type="button">+ Добавить участника</button></div>
+      <div class="page-heading"><h1>Помощник судьи</h1><p>Участники, оценки за выступления и итоговый протокол.</p></div>
       <div class="stats"><div><span>Участников</span><strong id="stat-participants">0</strong></div><div><span>Оценено выступлений</span><strong id="stat-scored">0</strong></div><div><span>Средний балл</span><strong id="stat-average">—</strong></div><div><span>Осталось оценить</span><strong id="stat-pending">0</strong></div></div>
       <nav class="tabs" aria-label="Разделы"><button id="tab-participants" class="tab active" type="button" aria-pressed="true">Участники</button><button id="tab-results" class="tab" type="button" aria-pressed="false">Результаты</button><button id="tab-notifications" class="tab" type="button" aria-pressed="false">Уведомления <span id="notification-count"></span></button></nav>
-      <div class="toolbar"><div><label for="category-filter">Категория</label><select id="category-filter"><option value="">Все категории</option><option>Дети</option><option>Юниоры</option><option>Взрослые</option><option>Ветераны</option></select></div><div id="sort-control" hidden><label for="sort-results">Сортировка</label><select id="sort-results"><option value="score">По итоговому баллу</option><option value="name">По фамилии</option></select></div><a id="download-protocol" class="button secondary" href="/api/protocol.pdf" hidden>Скачать PDF-протокол ↗</a></div>
-      <section id="participants-panel" aria-labelledby="participants-title"><div class="section-heading"><h2 id="participants-title">Список участников</h2><span>Техника и артистизм · от 0 до 10</span></div><div id="participants-list" class="participant-list"></div><div id="participants-empty" class="empty"><span class="empty-symbol" aria-hidden="true">＋</span><h3>Начните с участников</h3><p>Добавьте имя, фамилию и категорию первого участника.</p><button id="add-first" class="button secondary" type="button">Добавить первого участника</button></div></section>
+      <div class="toolbar"><button id="add-participant" class="button primary" type="button">Добавить участника</button><div><label for="category-filter">Категория</label><select id="category-filter"><option value="">Все категории</option><option>Дети</option><option>Юниоры</option><option>Взрослые</option><option>Ветераны</option></select></div><div id="sort-control" hidden><label for="sort-results">Сортировка</label><select id="sort-results"><option value="score">По итоговому баллу</option><option value="name">По фамилии</option></select></div><a id="download-protocol" class="button secondary" href="/api/protocol.pdf" hidden>Скачать PDF-протокол ↗</a></div>
+      <section id="participants-panel" aria-labelledby="participants-title"><div class="section-heading"><h2 id="participants-title">Список участников</h2><span>Техника и артистизм: от 0 до 10</span></div><div id="participants-list" class="participant-list"></div><div id="participants-empty" class="empty"><h3>Нет участников</h3><p>Укажите имя, фамилию и категорию участника.</p><button id="add-first" class="button secondary" type="button">Добавить первого участника</button></div></section>
       <section id="results-panel" aria-labelledby="results-title" hidden><div class="section-heading"><h2 id="results-title">Турнирная таблица</h2><span>Места определяются внутри категории</span></div><div class="table-scroll"><table><caption class="sr-only">Результаты соревнований по категориям</caption><thead><tr><th scope="col">Место</th><th scope="col">Участник</th><th scope="col">Категория</th><th scope="col">Техника</th><th scope="col">Артистизм</th><th scope="col">Итого</th></tr></thead><tbody id="results-body"></tbody></table></div><div id="results-empty" class="empty"><h3>Результаты появятся после оценки</h3><p>Выставьте участнику оценки за технику и артистизм.</p></div><div id="chart" class="chart" aria-label="График итоговых баллов"></div><p class="hint">Итог = (техника + артистизм) / 2, округление до сотых. При равенстве баллов участники делят место.</p></section>
       <section id="notifications-panel" aria-labelledby="notifications-title" hidden><div class="section-heading"><h2 id="notifications-title">Уведомления</h2><button id="read-notifications" class="button ghost" type="button">Отметить прочитанными</button></div><label class="toggle"><input id="notifications-enabled" type="checkbox">Получать уведомления о новых участниках и оценках</label><ul id="notifications-list" class="notification-list"></ul><p id="notifications-empty" class="empty">Пока нет уведомлений.</p></section>
     </section>
   </main>
-  <footer><span>Помощник судьи</span><span>Чёткие оценки. Понятные результаты.</span></footer>
+  <footer><span>Помощник судьи</span><span>Учебный проект, 2026</span></footer>
   <dialog id="participant-dialog" aria-labelledby="participant-dialog-title"><form id="participant-form"><div class="dialog-heading"><div><span class="eyebrow">Карточка участника</span><h2 id="participant-dialog-title">Новый участник</h2></div><button class="close-dialog" type="button" aria-label="Закрыть">×</button></div><input id="participant-id" type="hidden"><div class="form-grid"><div><label for="first-name">Имя</label><input id="first-name" maxlength="80" required autocomplete="given-name"></div><div><label for="last-name">Фамилия</label><input id="last-name" maxlength="80" required autocomplete="family-name"></div></div><label for="participant-category">Категория</label><select id="participant-category" required><option>Дети</option><option>Юниоры</option><option>Взрослые</option><option>Ветераны</option></select><label for="comment">Комментарий <span class="optional">необязательно</span></label><textarea id="comment" rows="3" maxlength="1000" placeholder="Например, клуб или номер выступления"></textarea><p id="participant-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="button secondary close-dialog" type="button">Отмена</button><button class="button primary" type="submit">Сохранить участника</button></div></form></dialog>
   <dialog id="score-dialog" aria-labelledby="score-title"><form id="score-form"><div class="dialog-heading"><div><span class="eyebrow">Оценка выступления</span><h2 id="score-title">Выставить оценки</h2></div><button class="close-dialog" type="button" aria-label="Закрыть">×</button></div><p id="score-participant"></p><input id="score-id" type="hidden"><div class="form-grid"><div><label for="technique">Техника</label><input id="technique" type="number" min="0" max="10" step="0.01" required inputmode="decimal"></div><div><label for="artistry">Артистизм</label><input id="artistry" type="number" min="0" max="10" step="0.01" required inputmode="decimal"></div></div><p class="hint">От 0 до 10 включительно, до двух знаков после запятой. Повторное сохранение заменит оценку.</p><p id="score-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="button secondary close-dialog" type="button">Отмена</button><button class="button primary" type="submit">Сохранить оценки</button></div></form></dialog>
   <dialog id="delete-dialog" aria-labelledby="delete-title"><form id="delete-form"><h2 id="delete-title">Удалить участника?</h2><p id="delete-name"></p><p>Карточка и оценки будут удалены. Это действие нельзя отменить.</p><input id="delete-id" type="hidden"><p id="delete-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button class="button secondary close-dialog" type="button">Отмена</button><button class="button danger" type="submit">Удалить участника</button></div></form></dialog>

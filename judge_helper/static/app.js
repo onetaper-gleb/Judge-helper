@@ -72,12 +72,13 @@ function renderParticipants() {
   for (const p of items) {
     const card = node("article", undefined, "participant-card");
     const head = node("div", undefined, "card-heading");
-    const avatar = node("span", `${p.first_name[0]}${p.last_name[0]}`, "avatar");
-    avatar.setAttribute("aria-hidden", "true");
     const name = node("div");
     name.append(node("h3", `${p.last_name} ${p.first_name}`, "card-name"), node("span", p.category, "badge"));
-    head.append(avatar, name); card.append(head);
-    if (p.comment) card.append(node("p", p.comment, "card-comment"));
+    head.append(name);
+    const info = node("div", undefined, "participant-info");
+    info.append(head);
+    if (p.comment) info.append(node("p", p.comment, "card-comment"));
+    card.append(info);
     const score = node("div", undefined, "card-score");
     for (const [label, value, cls] of [["Техника", p.technique, ""], ["Артистизм", p.artistry, ""], ["Итого", p.total, "total"]]) {
       const item = node("span", label, cls); item.append(node("b", fmt(value))); score.append(item);
@@ -158,7 +159,7 @@ function submit(formId, errorId, action) {
 $("auth-toggle").addEventListener("click", () => {
   state.register = !state.register;
   $("auth-title").textContent = state.register ? "Новый аккаунт судьи" : "Вход для судьи";
-  $("auth-description").textContent = state.register ? "Создайте аккаунт для работы с соревнованиями." : "Войдите, чтобы открыть ваши соревнования.";
+  $("auth-description").textContent = state.register ? "Укажите email и придумайте пароль." : "Введите email и пароль.";
   $("auth-submit").textContent = state.register ? "Создать аккаунт" : "Войти";
   $("auth-toggle").textContent = state.register ? "Уже есть аккаунт? Войти" : "Нет аккаунта? Зарегистрироваться";
   $("password-hint").hidden = !state.register;
